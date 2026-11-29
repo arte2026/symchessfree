@@ -119,7 +119,7 @@ const gameDictionary = {
       "alert_koth":"🏆 King of the Hill 👑",
     "alert_white_wins": "🏆 White Wins! 🎉",
     "alert_black_wins": "🏆 Black Wins! 🎉",
-      "moveh": "📄🖋 Move History",
+      "moveh": "📄 Move History 🖋",
       "mate1_title": '🧩 Checkmate in 1',
       "mate1_sub": 'Find the checkmate in one move',
       "btn_generate": '🎲 Generate Position',
@@ -208,7 +208,7 @@ const gameDictionary = {
       "alert_koth":"👑 Rey de la Colina 🎉",
     "alert_white_wins": "🏆 ¡Ganan las Blancas! 🎉",
     "alert_black_wins": "🏆 ¡Ganan las Negras! 🎉",
-      "moveh": "📄🖋 Movimientos",
+      "moveh": "📄 Movimientos 🖋",
       "mate1_title": '🧩 Jaque Mate en 1',
       "mate1_sub": 'Encuentra el jaque mate en una jugada',
       "btn_generate": '🎲 Generar Posición',
@@ -298,7 +298,7 @@ const gameDictionary = {
       "alert_koth":"🏆 Царь горы 👑",
 "alert_white_wins": "🏆 Побеждают Белые! 🎉 ",
 "alert_black_wins": "🏆 Побеждают Чёрные! 🎉",
-        "moveh": "📄🖋 Движения",
+        "moveh": "📄 Движения",
         "mate1_title": '🧩 Мат в 1 ход',
       "mate1_sub": 'Найдите мат в один ход',
       "btn_generate": '🎲 Новая позиция',
@@ -389,7 +389,7 @@ const gameDictionary = {
      "alert_koth":"🏆 Rei da Colina 👑",
 "alert_white_wins": "🏆 As Brancas ganham! 🎉",
 "alert_black_wins": "🏆 As Pretas ganham! 🎉",
-     "moveh": "📄🖋 Movimentos",
+     "moveh": "📄 Movimentos 🖋",
       "mate1_title": '🧩 Xeque-mate em 1',
       "mate1_sub": 'Encontre o xeque-mate em um lance',
       "btn_generate": '🎲 Gerar Posição',
@@ -514,7 +514,24 @@ function playButtonSound(url) {
   }, 150); 
 }
 
+ // Immediately apply the saved theme to prevent color flashing on page load
+const savedTheme = localStorage.getItem('flipGridTheme') || 'theme-default';
+document.documentElement.className = savedTheme;
 
+// Wait for the DOM to load before attaching event listeners
+document.addEventListener('DOMContentLoaded', () => {
+    
+    const themeBtns = document.querySelectorAll('.popup-button8');
+
+    // Apply and save the theme when a button is clicked
+    themeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const theme = e.target.dataset.theme;
+            document.documentElement.className = theme;
+            localStorage.setItem('flipGridTheme', theme); // Saves across all HTML files
+        });
+    });
+});
 
 if ('serviceWorker' in navigator) {
 navigator.serviceWorker.register('./service-worker.js')
