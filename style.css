@@ -352,7 +352,7 @@ background-image: repeating-linear-gradient(0deg, #9196ff, #9196ff 1px, #E5E5F7 
   font-size: 30px;
   cursor: pointer;
     font-weight: bold;
-    color:darkred
+    color:black
 }
 .popup-secondary {
   display: none;
