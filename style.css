@@ -18,8 +18,8 @@ body {
 }
 
 :root.theme-red {
-    --square1: #9c827a;
-    --square2: #fdbdaa;
+    --square1: #836c4b;
+    --square2: #d4d4d4;
 }
 
 body, button, input, label, img, div, span, select, textarea, a {
